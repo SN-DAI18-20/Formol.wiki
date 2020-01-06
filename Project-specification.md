@@ -25,7 +25,7 @@ For protecting the API of any abuse, we will add theses limitations:
 > _Note:_ for now, we are still searching a good solution for protecting `POST /stats/:poll-uuid` of potential attacks.  
 
 ### Functional diagram: Poll generation on creation/update
-...
+
 
 ## Front-end
 ...
