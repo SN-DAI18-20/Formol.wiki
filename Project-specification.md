@@ -27,6 +27,43 @@ For protecting the API of any abuse, we will add theses limitations:
 ### Functional diagram: Poll generation on creation/update
 ![](.github/wiki/images/formol-poll-generation-functional-diagram.png)
 
+### Poll routes
+Global routes:
+ * GET /polls: return all available polls
+ * POST /polls: create a new poll
+
+Manage specific poll:
+ * GET /polls/:uuid: return informations about the requested poll
+ * PATCH /polls/:uuid: patch informations about the requested poll
+ * DELETE /polls/:uuid delete the requested poll
+ 
+Manage revisions of a poll:
+ * GET /polls/:uuid/versions: return all available versions about the requested poll
+ * PATCH /polls/:uuid/versions/:version: update the requested version of the requested poll
+ * DELETE /polls/:uuid/versions/:version: delete the requested version of the requested poll
+ 
+Manage the form of the poll:
+ * GET /polls/:uuid/form: return the structure of the requested poll
+ * POST /polls/:uuid/form: update the structure of the requested poll
+ 
+Manage the list of recipients of the poll:
+ * GET /polls/:uuid/recipients: return the list of recipients of the requested poll
+ * POST /polls/:uuid/recipients: add a new recipient to the list of recipients of the requested poll
+ * POST /polls/:uuid/recipients/:recipient/reinvite: send a new invitation for  
+ * DELETE /polls/:uuid/recipients/:recipient: delete a recipient for the requested poll
+ * PUT /polls/:uuid/recipients: erase the current list of recipients by the received list for the requested poll
+
+Get events informations of the poll:
+ * GET /polls/:uuid/events: return all events of the requested poll
+ * GET /polls/:uuid/events/:event_id: return requested event for the requested poll
+
+### Statistics
+As requested, we will purposes two ways to return statistics:
+ * Raw data
+ * Using the Net promoter score (NPS).
+
+We will exposes one route for each of theses methods.
+
 ## Front-end
 ...
 
@@ -36,3 +73,4 @@ The poll generation is done by a asynchronous backend that retrieve poll informa
 For rendering the poll to the user, we will use a webserver (Nginx) that create a proxy for the s3 server (if used) or render the static page hosted locally.
 
 Downloading the `zip` archive for allowing a user to host themself, it will be delivered to the user directly via the webserver that returns the archive from the filesystem or via the s3server.
+
