@@ -25,7 +25,7 @@ For protecting the API of any abuse, we will add theses limitations:
 > _Note:_ for now, we are still searching a good solution for protecting `POST /stats/:poll-uuid` of potential attacks.  
 
 ### Functional diagram: Poll generation on creation/update
-![](.github/wiki/images/formol-poll-generation-functional-diagram.png)
+![](https://raw.githubusercontent.com/SN-DAI18-20/Formol/master/.github/wiki/images/formol-poll-generation-functional-diagram.png)
 
 ### Poll routes
 Global routes:
