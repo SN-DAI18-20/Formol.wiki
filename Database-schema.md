@@ -1,0 +1,1 @@
+![](https://raw.githubusercontent.com/SN-DAI18-20/Formol/master/.github/wiki/images/formol-db-schema.svg)
